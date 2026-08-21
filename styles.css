@@ -283,6 +283,20 @@ button {
   font-size: 0.55em;
 }
 
+.station-frequency--sources {
+  font-size: clamp(0.56rem, 0.65vw, 0.7rem);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.station-frequency--sources i {
+  padding: 0 0.3em;
+  color: var(--story-accent);
+  font-style: normal;
+}
+
 .station-name {
   display: block;
   line-height: 0.92;
