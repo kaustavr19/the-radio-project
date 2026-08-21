@@ -1,0 +1,755 @@
+:root {
+  color-scheme: dark;
+  font-family: "Manrope", sans-serif;
+  font-synthesis: none;
+  --paper: #f4eee2;
+  --ink: #071113;
+  --story-accent: #e4a25b;
+  --pujo-accent: #c42e1d;
+  --split-duration: 650ms;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-width: 320px;
+  min-height: 100%;
+  margin: 0;
+  background: var(--ink);
+}
+
+body {
+  min-height: 100svh;
+  overflow: hidden;
+}
+
+button,
+a {
+  font: inherit;
+}
+
+button {
+  color: inherit;
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 50;
+  top: 1rem;
+  left: 1rem;
+  padding: 0.7rem 1rem;
+  color: #081214;
+  background: var(--paper);
+  transform: translateY(-180%);
+  transition: transform 180ms ease;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+.radio-hub {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  min-height: 100svh;
+  isolation: isolate;
+  background: #091518;
+}
+
+.station {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  transition: flex var(--split-duration) cubic-bezier(0.16, 1, 0.3, 1),
+    filter var(--split-duration) ease;
+}
+
+.station::after {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  content: "";
+  pointer-events: none;
+  opacity: 0.24;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.78' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.32'/%3E%3C/svg%3E");
+  mix-blend-mode: soft-light;
+}
+
+.station-image,
+.station-shade {
+  position: absolute;
+  inset: 0;
+}
+
+.station-image {
+  z-index: 0;
+  background-position: center;
+  background-size: cover;
+  transform: scale(1.025);
+  transition: transform 1.3s cubic-bezier(0.16, 1, 0.3, 1), filter 700ms ease;
+}
+
+.station--stories .station-image {
+  background-image: url("/assets/golper-asor-night.png");
+  background-position: 40% center;
+}
+
+.station--pujo .station-image {
+  background-image: url("/assets/pujo-vibes-autumn.png");
+  background-position: 58% center;
+}
+
+.station-shade {
+  z-index: 1;
+}
+
+.station--stories .station-shade {
+  background:
+    linear-gradient(90deg, rgba(2, 9, 12, 0.36), rgba(2, 9, 12, 0.04) 60%, rgba(2, 9, 12, 0.66)),
+    linear-gradient(0deg, rgba(2, 8, 10, 0.88), transparent 46%, rgba(2, 8, 10, 0.48));
+}
+
+.station--pujo .station-shade {
+  background:
+    linear-gradient(90deg, rgba(41, 18, 9, 0.65), rgba(74, 23, 5, 0.08) 42%, rgba(48, 11, 3, 0.24)),
+    linear-gradient(0deg, rgba(49, 12, 4, 0.82), transparent 47%, rgba(26, 12, 5, 0.38));
+}
+
+.masthead {
+  position: absolute;
+  z-index: 10;
+  top: 0;
+  left: 0;
+  display: flex;
+  width: 100%;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 2rem 2.3rem;
+  pointer-events: none;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+  color: #fff9ef;
+  text-decoration: none;
+  pointer-events: auto;
+}
+
+.brand-mark,
+.dialog-signal {
+  display: flex;
+  height: 2.2rem;
+  align-items: center;
+  gap: 3px;
+}
+
+.brand-mark i,
+.dialog-signal i {
+  display: block;
+  width: 2px;
+  height: 24%;
+  background: currentColor;
+  animation: signal 2.4s ease-in-out infinite;
+}
+
+.brand-mark i:nth-child(2),
+.dialog-signal i:nth-child(2) {
+  height: 64%;
+  animation-delay: -0.7s;
+}
+
+.brand-mark i:nth-child(3),
+.dialog-signal i:nth-child(3) {
+  height: 100%;
+  animation-delay: -1.4s;
+}
+
+.brand-mark i:nth-child(4),
+.dialog-signal i:nth-child(4) {
+  height: 54%;
+  animation-delay: -0.35s;
+}
+
+.brand-mark i:nth-child(5),
+.dialog-signal i:nth-child(5) {
+  height: 30%;
+  animation-delay: -1.05s;
+}
+
+.brand-copy {
+  display: grid;
+  gap: 0.18rem;
+}
+
+.brand-name {
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.17em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.brand-tagline {
+  font-family: "Noto Sans Bengali", sans-serif;
+  font-size: 0.7rem;
+  color: rgba(255, 249, 239, 0.68);
+}
+
+.broadcast-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding-top: 0.35rem;
+  font-family: "Space Mono", monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.13em;
+  color: rgba(255, 249, 239, 0.72);
+}
+
+.live-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #e85932;
+  box-shadow: 0 0 0 4px rgba(232, 89, 50, 0.12);
+}
+
+.station-link {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  width: 100%;
+  margin: 0;
+  padding: 7.5rem clamp(2rem, 5vw, 5.8rem) 7.5rem;
+  color: white;
+  text-align: left;
+  text-decoration: none;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.station-link::before {
+  position: absolute;
+  inset: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0);
+  content: "";
+  transition: border-color 350ms ease, inset 350ms ease;
+}
+
+.station-link:focus-visible::before {
+  inset: 1.35rem;
+  border-color: rgba(255, 255, 255, 0.75);
+}
+
+.station-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-bottom: 1.6rem;
+  font-family: "Space Mono", monospace;
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.station-status i {
+  width: 1.8rem;
+  height: 1px;
+  background: currentColor;
+  transition: width 350ms ease;
+}
+
+.station-frequency {
+  margin-bottom: 0.35rem;
+  font-family: "Space Mono", monospace;
+  font-size: clamp(0.75rem, 0.8vw, 0.9rem);
+  letter-spacing: 0.12em;
+}
+
+.station-frequency small {
+  font-size: 0.55em;
+}
+
+.station-name {
+  display: block;
+  line-height: 0.92;
+}
+
+.station-name--bn {
+  margin-bottom: 0.25rem;
+  font-family: "Noto Serif Bengali", serif;
+  font-size: clamp(3.2rem, 5.3vw, 6.6rem);
+  font-weight: 500;
+  letter-spacing: -0.045em;
+}
+
+.station-name--en {
+  font-size: clamp(1rem, 1.3vw, 1.4rem);
+  font-weight: 500;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+}
+
+.station-description {
+  margin-top: 1.35rem;
+  font-size: clamp(0.82rem, 1vw, 1rem);
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.station-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-top: 2rem;
+  padding-bottom: 0.35rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  border-bottom: 1px solid currentColor;
+}
+
+.station-action svg {
+  width: 1.15rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.5;
+  transition: transform 280ms ease;
+}
+
+.station-link:is(:hover, :focus-visible) .station-action svg {
+  transform: translateX(0.35rem);
+}
+
+.station-link:is(:hover, :focus-visible) .station-status i {
+  width: 2.6rem;
+}
+
+.station:has(.station-link:is(:hover, :focus-visible)) .station-image {
+  filter: saturate(1.08) contrast(1.02);
+  transform: scale(1.07);
+}
+
+.station-number {
+  position: absolute;
+  z-index: 3;
+  top: 17%;
+  font-family: "Space Mono", monospace;
+  font-size: clamp(4rem, 7vw, 8.2rem);
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.11);
+}
+
+.station--stories .station-number {
+  right: 3.5rem;
+}
+
+.station--pujo .station-number {
+  left: 3.5rem;
+}
+
+.station-detail {
+  position: absolute;
+  z-index: 5;
+  right: 2rem;
+  bottom: 2rem;
+  margin: 0;
+  writing-mode: vertical-rl;
+  font-family: "Space Mono", monospace;
+  font-size: 0.52rem;
+  letter-spacing: 0.12em;
+  color: rgba(255, 255, 255, 0.54);
+  pointer-events: none;
+  text-transform: uppercase;
+}
+
+.station--pujo .station-detail {
+  right: auto;
+  left: 2rem;
+  transform: rotate(180deg);
+}
+
+.tuner {
+  position: absolute;
+  z-index: 8;
+  top: 0;
+  left: 50%;
+  height: 100%;
+  pointer-events: none;
+  transform: translateX(-50%);
+}
+
+.tuner-line {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 1px;
+  height: 100%;
+  background: linear-gradient(transparent, rgba(255, 255, 255, 0.48) 30%, rgba(255, 255, 255, 0.48) 70%, transparent);
+}
+
+.tuner-dial {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: block;
+  width: 5.5rem;
+  height: 5.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.46);
+  border-radius: 50%;
+  background: rgba(6, 15, 17, 0.7);
+  box-shadow: 0 0 0 0.55rem rgba(7, 16, 18, 0.18), 0 1rem 3rem rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(14px);
+  transform: translate(-50%, -50%);
+  transition: transform 500ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.tuner-dial i {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 36%;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.35);
+  transform-origin: left center;
+}
+
+.tuner-dial i:nth-child(1) { transform: rotate(0deg); }
+.tuner-dial i:nth-child(2) { transform: rotate(90deg); }
+.tuner-dial i:nth-child(3) { transform: rotate(180deg); }
+.tuner-dial i:nth-child(4) { transform: rotate(270deg); }
+
+.tuner-dial b {
+  position: absolute;
+  top: 1rem;
+  left: 50%;
+  width: 2px;
+  height: 1rem;
+  background: #fff7e8;
+  transform: translateX(-50%) rotate(-38deg);
+  transform-origin: 50% 1.75rem;
+  transition: transform 500ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.tuner-label {
+  position: absolute;
+  top: calc(50% + 4.5rem);
+  left: 50%;
+  width: 10rem;
+  text-align: center;
+  font-family: "Space Mono", monospace;
+  font-size: 0.47rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  color: rgba(255, 255, 255, 0.65);
+  transform: translateX(-50%);
+}
+
+.hub-footer {
+  position: absolute;
+  z-index: 8;
+  bottom: 1.55rem;
+  left: 50%;
+  display: flex;
+  width: min(35rem, 42vw);
+  justify-content: space-between;
+  font-family: "Space Mono", monospace;
+  font-size: 0.48rem;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.44);
+  pointer-events: none;
+  transform: translateX(-50%);
+}
+
+kbd {
+  font: inherit;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+body[data-tuned="stories"] .station--stories,
+body[data-tuned="pujo"] .station--pujo {
+  filter: brightness(1.04);
+}
+
+body[data-tuned="stories"] .tuner-dial b {
+  transform: translateX(-50%) rotate(-72deg);
+}
+
+body[data-tuned="pujo"] .tuner-dial b {
+  transform: translateX(-50%) rotate(34deg);
+}
+
+.transmission-dialog {
+  width: min(38rem, calc(100% - 2rem));
+  padding: clamp(2rem, 5vw, 4rem);
+  color: #30140d;
+  border: 0;
+  background:
+    linear-gradient(rgba(255, 249, 236, 0.94), rgba(255, 244, 224, 0.94)),
+    url("/assets/pujo-vibes-autumn.png") center / cover;
+  box-shadow: 0 2rem 8rem rgba(0, 0, 0, 0.54);
+}
+
+.transmission-dialog::backdrop {
+  background: rgba(3, 8, 9, 0.74);
+  backdrop-filter: blur(10px);
+}
+
+.transmission-dialog[open] {
+  animation: dialog-in 420ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dialog-close {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.25rem;
+  display: grid;
+  width: 2.7rem;
+  height: 2.7rem;
+  place-items: center;
+  border: 1px solid rgba(74, 25, 14, 0.25);
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+
+.dialog-close svg {
+  width: 1.1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+
+.dialog-signal {
+  width: fit-content;
+  color: var(--pujo-accent);
+}
+
+.dialog-kicker {
+  margin: 1rem 0 1.4rem;
+  font-family: "Space Mono", monospace;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.transmission-dialog h2 {
+  margin: 0;
+  font-size: clamp(2.5rem, 7vw, 5.2rem);
+  font-weight: 500;
+  letter-spacing: -0.055em;
+  line-height: 0.88;
+}
+
+.transmission-dialog h2 span {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-family: "Noto Serif Bengali", serif;
+  font-weight: 500;
+}
+
+.transmission-dialog > p:not(.dialog-kicker) {
+  max-width: 31rem;
+  margin: 2rem 0;
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: rgba(48, 20, 13, 0.72);
+}
+
+.dialog-timeline {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 0;
+  border-top: 1px solid rgba(74, 25, 14, 0.2);
+  border-bottom: 1px solid rgba(74, 25, 14, 0.2);
+  font-family: "Space Mono", monospace;
+  font-size: 0.55rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.dialog-return {
+  margin-top: 2rem;
+  padding: 0 0 0.35rem;
+  color: inherit;
+  border: 0;
+  border-bottom: 1px solid currentColor;
+  background: transparent;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+@keyframes signal {
+  0%, 100% { transform: scaleY(0.45); }
+  50% { transform: scaleY(1); }
+}
+
+@keyframes dialog-in {
+  from { opacity: 0; transform: translateY(1.5rem) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (min-width: 801px) {
+  .radio-hub {
+    display: flex;
+  }
+
+  .station {
+    flex: 1 1 50%;
+  }
+
+  body[data-tuned="stories"] .station--stories,
+  body[data-tuned="pujo"] .station--pujo {
+    flex-grow: 1.16;
+  }
+
+  body[data-tuned="stories"] .station--pujo,
+  body[data-tuned="pujo"] .station--stories {
+    flex-grow: 0.84;
+    filter: saturate(0.72) brightness(0.76);
+  }
+}
+
+@media (max-width: 1000px) {
+  .station-link {
+    padding-right: 3.5rem;
+    padding-left: 3.5rem;
+  }
+
+  .station-detail,
+  .hub-footer {
+    display: none;
+  }
+}
+
+@media (max-width: 800px) {
+  body {
+    overflow: auto;
+  }
+
+  .radio-hub {
+    display: grid;
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+
+  .masthead {
+    position: absolute;
+    padding: 1.35rem 1.25rem;
+  }
+
+  .broadcast-meta {
+    display: none;
+  }
+
+  .station {
+    min-height: 54svh;
+  }
+
+  .station--stories {
+    min-height: 58svh;
+  }
+
+  .station--stories .station-image {
+    background-position: 28% center;
+  }
+
+  .station--pujo .station-image {
+    background-position: 56% center;
+  }
+
+  .station-link {
+    justify-content: flex-end;
+    padding: 7rem 1.5rem 2.8rem;
+  }
+
+  .station-status {
+    margin-bottom: 0.9rem;
+  }
+
+  .station-name--bn {
+    font-size: clamp(3.2rem, 15vw, 5rem);
+  }
+
+  .station-description {
+    margin-top: 0.8rem;
+  }
+
+  .station-action {
+    margin-top: 1.2rem;
+  }
+
+  .station-number {
+    top: 22%;
+    right: 1.5rem !important;
+    left: auto !important;
+    font-size: 5rem;
+  }
+
+  .tuner {
+    top: 58svh;
+    left: 50%;
+    width: 100%;
+    height: 0;
+  }
+
+  .tuner-line,
+  .tuner-label {
+    display: none;
+  }
+
+  .tuner-dial {
+    width: 4rem;
+    height: 4rem;
+  }
+
+  .tuner-dial b {
+    top: 0.7rem;
+    transform-origin: 50% 1.3rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .brand-name {
+    font-size: 0.7rem;
+  }
+
+  .brand-tagline {
+    font-size: 0.63rem;
+  }
+
+  .dialog-timeline {
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
